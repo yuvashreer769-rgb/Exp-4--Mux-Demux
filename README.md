@@ -15,10 +15,18 @@ Boolean Functions
 <img width="575" height="65" alt="image" src="https://github.com/user-attachments/assets/04c2d90c-0b6b-4b35-b603-d0e10e1e4f00" />
 
 ## Design / RTL Program
+module half_adder ( input wire A, input wire B, output wire Sum, output wire Carry ); assign Sum = A ^ B; assign Carry = A & B; endmodule
+module half_subtractor ( input wire A, input wire B, output wire Diff, output wire Borrow ); assign Diff = A ^ B; // XOR // AND // XOR assign
+Borrow = (~A) & B; // A' . B endmodule
 
-
-## **Testbench Program
-
+## Testbench Program
+module tb3; reg A, B; wire Sum, Carry; wire Diff, Borrow; // Instantiate the Half Adder half_adder ha_uut ( .A(A), .B(B), .Sum(Sum),
+.Carry(Carry) ); // Instantiate the Half Subtractor half_subtractor hs_uut ( .A(A), .B(B), .Diff(Diff), .Borrow(Borrow) ); initial begin // ---- VCD
+dump setup ---- $dumpfile("half_add_sub.vcd");
+$dumpvars(0, tb3);
+hierarchy // name of the VCD file to be generated // dump all signals in this testbench // ---- Apply all 4 input combinations ---
+$monitor("Time=%0t A=%b B=%b | Sum=%b Carry=%b | Diff=%b Borrow=%b", $time, A, B, Sum, Carry, Diff, Borrow); A = 0; B = 0; #10; A = 0;
+B = 1; #10; A = 1; B = 0; #10; A = 1; B = 1; #10; #10 $finish; end endmodule
 
 
 ## Truth Table
@@ -84,27 +92,13 @@ The 2:1 Multiplexer and 1:2 Demultiplexer were realized using Verilog HDL:
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 
 ## Output
+<img width="1600" height="846" alt="exp 4(1)" src="https://github.com/user-attachments/assets/4a536ca8-faa1-40a0-9137-b7b1c2d7ad0c" />
+<img width="1600" height="842" alt="exp 4(2)" src="https://github.com/user-attachments/assets/5acaab8d-483b-494f-8aa6-b92d1a1060e7" />
 
 
-## Viva-Voce Questions
 
-•	What is a Multiplexer, and why is it called a 'data selector'?
 
-•	What is a Demultiplexer, and how does it differ functionally from a Multiplexer?
 
-•	How many select lines are required for an 8:1 MUX and a 1:8 DEMUX?
-
-•	Write the Boolean expression for a 4:1 Multiplexer.
-
-•	What is the purpose of a Verilog testbench?
-
-•	Why is a VCD file generated, and what does $dumpvars(0, tb) do?
-
-•	What is the purpose of ./simv?
-
-•	What is the difference between simulation and synthesis?
-
-•	How would you extend the 2:1 MUX design to a 4:1 MUX using two 2:1 MUXes?
 
 ## Result
 
